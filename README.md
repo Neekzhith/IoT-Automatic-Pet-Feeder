@@ -1,34 +1,43 @@
-# IoT Automatic Pet Feeder 🐾
+# IoT Automatic Pet Feeder System 🐾
 
-An IoT-based smart device designed to automatically feed pets using internet connectivity. It allows owners to control feeding schedules remotely via a smartphone app.
+This project implements a smart, IoT-enabled pet feeding system using the ESP32 microcontroller. The device allows users to control feeding schedules remotely via a cloud dashboard or automate them based on set timings, ensuring pets are fed consistently.
 
-**Subject:** IoT Enabled Prototyping (22IEP38)
-**Status:** Completed Prototype
+**Platform:** ESP32 / Arduino IDE / Adafruit IO
 
-## 🌟 Features
-* **Remote Control:** Dispense food manually using the Adafruit IO dashboard.
-* **Automated Scheduling:** Feeds pets at specific times (Morning/Afternoon/Evening) or remotely triggered.
-* **Real-time Display:** 16x2 LCD shows the current time and connection status.
-* **Servo Mechanism:** Rotates to dispense a specific amount of food.
+## 🌐 Overview
 
-## 🛠 Hardware Components
-* **Controller:** ESP32 NodeMCU
-* **Actuator:** Servo Motor
-* **Display:** LCD 16x2 with I2C Module
-* **Connectivity:** WiFi & Adafruit MQTT
+Consistent feeding is essential for pet health, but busy schedules can make it difficult for owners to be present at every meal time. This project solves that problem by creating an automated feeder connected to the Internet of Things (IoT). Using an ESP32 NodeMCU and MQTT protocols, the system allows for real-time remote triggering of the feeding mechanism and synchronizes with network time for automated scheduled feeding.
 
-## ⚡ Technical Details
-* **Platform:** Adafruit IO (MQTT Protocol)
-* **Time Sync:** NTP (Network Time Protocol) for accurate scheduling.
-* **Modes:**
-    1.  **Manual:** Responds to "on" command to open the door for 2 seconds.
-    2.  **Scheduled:** Automatically triggers when the system time matches the set feeding hour.
+## ⚙️ System Components
 
-## 👥 Team Members
-* **Neekshith**
-* **Kishan Kumar**
-* **Chandan**
-* **Mukunda Sharma**
+* **Controller (ESP32 NodeMCU):** The core processing unit that handles Wi-Fi connectivity and logic control.
+* **Actuator (Servo Motor):** Rotates a mechanical arm or container to dispense a precise portion of food.
+* **Display (16x2 LCD with I2C):** Provides real-time feedback on connection status and current system time.
+* **IoT Dashboard (Adafruit IO):** A cloud-based interface for remote manual control.
+
+## 🔄 Functionality
+
+The system operates in two primary modes:
+
+1.  **Manual Remote Mode:** The user sends an "ON" command via the Adafruit IO dashboard. The ESP32 receives this via MQTT, triggering the servo to open the feeder door for 2 seconds before closing it.
+2.  **Automated Schedule:** The system retrieves precise time using NTP (Network Time Protocol). When the current time matches the pre-programmed feeding hours (Morning/Afternoon/Evening), the feeder activates automatically.
 
 ## 🎥 Project Demo
-[Click here to watch the working video](Project_Demo.mp4)
+
+Click the link below to view the working prototype and demonstration.
+
+[▶️ Watch Project Demo Video](Project_Demo.mp4)
+
+## 🛠 Requirements
+
+To build and simulate this project, you will need:
+* **Hardware:** ESP32 NodeMCU, Servo Motor (SG90/MG995), LCD 16x2 (I2C), Jumper Wires.
+* **Software:** Arduino IDE.
+* **Libraries:** `WiFi.h`, `Adafruit_MQTT`, `NTPClient`, `LiquidCrystal_I2C`.
+
+## 📂 Folder Structure
+
+* `Code/Pet_Feeder.ino` — Main source code for the ESP32.
+* `Images/` — Project photos and diagrams.
+* `Project_Demo.mp4` — Video demonstration of the working system.
+* `README.md` — Project documentation.
